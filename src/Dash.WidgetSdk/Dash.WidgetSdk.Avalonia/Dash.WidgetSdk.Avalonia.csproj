@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Avalonia"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Dash.WidgetSdk/Dash.WidgetSdk.csproj"/>
+    </ItemGroup>
+
+</Project>

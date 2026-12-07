@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="..\Dash.Server.Persistence\Dash.Server.Persistence.csproj"/>
+    </ItemGroup>
+</Project>

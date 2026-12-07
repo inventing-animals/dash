@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia"/>
+        <PackageReference Include="Avalonia.Themes.Fluent"/>
+        <PackageReference Include="CommunityToolkit.Mvvm"/>
+        <PackageReference Include="ProDiagnostics"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Dash.Domain\Dash.Domain.csproj"/>
+        <ProjectReference Include="..\..\Dash.WidgetSdk\Dash.WidgetSdk.Avalonia\Dash.WidgetSdk.Avalonia.csproj"/>
+        <ProjectReference Include="..\..\Dash.Widgets\Dash.Widgets.DigitalClock\Dash.Widgets.DigitalClock.Client\Dash.Widgets.DigitalClock.Client.csproj"/>
+        <ProjectReference Include="..\..\Dash.Widgets\Dash.Widgets.Picture\Dash.Widgets.Picture.Client\Dash.Widgets.Picture.Client.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Update="Controls\WidgetGridPanel.axaml.cs">
+            <DependentUpon>WidgetsGridPanel.axaml</DependentUpon>
+            <SubType>Code</SubType>
+        </Compile>
+    </ItemGroup>
+</Project>

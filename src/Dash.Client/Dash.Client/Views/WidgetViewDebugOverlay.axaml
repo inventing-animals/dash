@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:Dash.Client.Views"
+             xmlns:viewModels="clr-namespace:Dash.Client.ViewModels"
+             x:Class="Dash.Client.Views.WidgetViewDebugOverlay"
+             x:DataType="viewModels:WidgetViewModel"
+             IsHitTestVisible="False">
+
+    <Border Background="Black" Opacity="0.8">
+        <StackPanel Margin="5">
+            <TextBlock Text="{Binding State}" />
+            <TextBlock>
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="DisplayPlacement: {0} x {1} [{2} x {3}]">
+                        <Binding Path="DisplayPlacement.Row" />
+                        <Binding Path="DisplayPlacement.Column" />
+                        <Binding Path="DisplayPlacement.CellWidth" />
+                        <Binding Path="DisplayPlacement.CellHeight" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            <TextBlock>
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="Placement: {0} x {1} [{2} x {3}]">
+                        <Binding Path="Placement.Row" />
+                        <Binding Path="Placement.Column" />
+                        <Binding Path="Placement.CellWidth" />
+                        <Binding Path="Placement.CellHeight" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            <TextBlock>
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="Pos: {0:F1} x {1:F1} [{2:F1} x {3:F1}]">
+                        <Binding Path="$parent[views:WidgetView].Bounds.X" />
+                        <Binding Path="$parent[views:WidgetView].Bounds.Y" />
+                        <Binding Path="$parent[views:WidgetView].Bounds.Width" />
+                        <Binding Path="$parent[views:WidgetView].Bounds.Height" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            <TextBlock>
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="Space: L={0}, R={1}, T={2}, B={3}">
+                        <Binding Path="PlacementSpace.X" />
+                        <Binding Path="PlacementSpace.Width" />
+                        <Binding Path="PlacementSpace.Y" />
+                        <Binding Path="PlacementSpace.Height" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </StackPanel>
+    </Border>
+
+</UserControl>

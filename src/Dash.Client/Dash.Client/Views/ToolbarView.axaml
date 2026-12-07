@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:Dash.Client.ViewModels"
+             x:Class="Dash.Client.Views.ToolbarView"
+             x:DataType="viewModels:MainViewModel">
+    <Border Background="DarkSlateGray">
+        <StackPanel Orientation="Horizontal" Spacing="4" Margin="10 0 10 0">
+            <ToggleButton Content="Edit mode"
+                          VerticalAlignment="Center"
+                          IsChecked="{Binding IsEditMode, Mode=TwoWay}" />
+            <Button Content="Add random widget"
+                    Command="{Binding AddRandomWidgetCommand}"
+                    VerticalAlignment="Center" />
+            <ToggleButton Content="Debug panel"
+                          VerticalAlignment="Center"
+                          IsChecked="{Binding ShowDebugPanel, Mode=TwoWay}" />
+        </StackPanel>
+    </Border>
+</UserControl>

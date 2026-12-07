@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:Dash.Client.Views"
+             xmlns:viewModels="clr-namespace:Dash.Client.ViewModels"
+             x:Class="Dash.Client.Views.WidgetView"
+             x:DataType="viewModels:WidgetViewModel">
+    <Border Background="DarkGray"
+            CornerRadius="8">
+
+        <Grid>
+            <ContentControl x:Name="WidgetHost" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+
+            <Grid Margin="5" IsVisible="{Binding MainModel.IsEditMode}">
+                <Ellipse Width="25" Height="25" Fill="LightGray" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                         PointerPressed="OnResizePressed" />
+            </Grid>
+
+            <views:WidgetViewDebugOverlay IsVisible="{Binding ShowDebugOverlay}" />
+        </Grid>
+
+    </Border>
+</UserControl>

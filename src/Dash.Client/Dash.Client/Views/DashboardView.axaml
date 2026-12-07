@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:Dash.Client.ViewModels"
+             xmlns:views="clr-namespace:Dash.Client.Views"
+             x:Class="Dash.Client.Views.DashboardView"
+             x:DataType="viewModels:MainViewModel">
+
+    <ItemsControl x:Name="WidgetItems" ItemsSource="{Binding VisibleWidgets}">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="viewModels:WidgetViewModel">
+                <views:WidgetView State="{Binding State}" />
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+
+        <ItemsControl.ItemContainerTheme>
+            <ControlTheme TargetType="ContentPresenter" x:DataType="viewModels:WidgetViewModel">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="views:WidgetGridPanel.Column" Value="{Binding DisplayPlacement.Column}" />
+                <Setter Property="views:WidgetGridPanel.Row" Value="{Binding DisplayPlacement.Row}" />
+                <Setter Property="views:WidgetGridPanel.RowSpan" Value="{Binding DisplayPlacement.CellHeight}" />
+                <Setter Property="views:WidgetGridPanel.ColumnSpan" Value="{Binding DisplayPlacement.CellWidth}" />
+                <!-- Keep in sync with the translate/scale durations in WidgetContainerView, so a drop is one motion -->
+                <Setter Property="Transitions">
+                    <Transitions>
+                        <DoubleTransition Property="views:WidgetGridPanel.Column" Duration="0:0:0.15" />
+                        <DoubleTransition Property="views:WidgetGridPanel.Row" Duration="0:0:0.15" />
+                        <DoubleTransition Property="views:WidgetGridPanel.ColumnSpan" Duration="0:0:0.15" />
+                        <DoubleTransition Property="views:WidgetGridPanel.RowSpan" Duration="0:0:0.15" />
+                    </Transitions>
+                </Setter>
+            </ControlTheme>
+        </ItemsControl.ItemContainerTheme>
+
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <views:WidgetGridPanel
+                    Margin="{Binding GridMargins}"
+                    Rows="{Binding GridRows}"
+                    Columns="{Binding GridColumns}"
+                    RowSpacing="{Binding GridRowSpacing}"
+                    ColumnSpacing="{Binding GridColumnSpacing}"
+                    DebugShowGridLines="{Binding DebugShowGridLines}" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+    </ItemsControl>
+
+</UserControl>

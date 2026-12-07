@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Dash.Client.Views"
+        xmlns:viewModels="clr-namespace:Dash.Client.ViewModels"
+        x:Class="Dash.Client.Views.MainWindow"
+        x:DataType="viewModels:MainViewModel"
+        Title="Dash"
+        Width="1700"
+        Height="800">
+
+    <Grid ColumnDefinitions="*,Auto" RowDefinitions="50,*">
+        <views:ToolbarView x:Name="ToolbarView" Grid.Row="0" Grid.ColumnSpan="2" />
+        <views:DashboardView x:Name="WidgetsView" Grid.Column="0" Grid.Row="1" />
+
+        <Border Grid.Column="1" Grid.Row="1" IsVisible="{Binding ShowDebugPanel}">
+            <views:DebugView x:Name="DebugPanelView" Width="500" />
+        </Border>
+    </Grid>
+</Window>

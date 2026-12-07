@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:Dash.Client.ViewModels"
+             x:Class="Dash.Client.Views.DebugView"
+             x:DataType="viewModels:MainViewModel">
+    <Border
+        Background="DarkSlateBlue">
+
+        <StackPanel
+            Margin="10">
+            <CheckBox Content="Show grid lines" IsChecked="{Binding DebugShowGridLines, Mode=TwoWay}" />
+
+            <StackPanel Orientation="Horizontal">
+                <Button Command="{Binding AddColumnCommand}">Add column</Button>
+                <Button Command="{Binding RemoveColumnCommand}">Remove column</Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Button Command="{Binding AddRowCommand}">Add row</Button>
+                <Button Command="{Binding RemoveRowCommand}">Remove row</Button>
+            </StackPanel>
+        </StackPanel>
+
+    </Border>
+</UserControl>

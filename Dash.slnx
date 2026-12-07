@@ -1,0 +1,30 @@
+<Solution>
+    <Folder Name="/Solution Items/">
+        <File Path="Directory.Build.props"/>
+        <File Path="Directory.Packages.props"/>
+        <File Path="global.json"/>
+    </Folder>
+    <Folder Name="/Dash.Domain/">
+        <Project Path="src/Dash.Domain/Dash.Domain.csproj"/>
+    </Folder>
+    <Folder Name="/Dash.Server/">
+        <Project Path="src/Dash.Server/Dash.Server/Dash.Server.csproj"/>
+        <Project Path="src/Dash.Server/Dash.Server.Persistence/Dash.Server.Persistence.csproj"/>
+        <Project Path="src/Dash.Server/Dash.Server.Persistence.Sqlite/Dash.Server.Persistence.Sqlite.csproj"/>
+        <Project Path="src/Dash.Server/Dash.Server.Persistence.PostgreSql/Dash.Server.Persistence.PostgreSql.csproj"/>
+    </Folder>
+    <Folder Name="/Dash.Client/">
+        <Project Path="src/Dash.Client/Dash.Client/Dash.Client.csproj"/>
+        <Project Path="src/Dash.Client/Dash.Client.Desktop/Dash.Client.Desktop.csproj"/>
+    </Folder>
+    <Folder Name="/Dash.WidgetSdk/">
+        <Project Path="src/Dash.WidgetSdk/Dash.WidgetSdk/Dash.WidgetSdk.csproj"/>
+        <Project Path="src/Dash.WidgetSdk/Dash.WidgetSdk.Avalonia/Dash.WidgetSdk.Avalonia.csproj"/>
+    </Folder>
+    <Folder Name="/Dash.Widgets/">
+        <Project
+                Path="src/Dash.Widgets/Dash.Widgets.DigitalClock/Dash.Widgets.DigitalClock.Client/Dash.Widgets.DigitalClock.Client.csproj"/>
+        <Project
+                Path="src/Dash.Widgets/Dash.Widgets.Picture/Dash.Widgets.Picture.Client/Dash.Widgets.Picture.Client.csproj"/>
+    </Folder>
+</Solution>

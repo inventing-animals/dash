@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="..\..\Dash.Domain\Dash.Domain.csproj"/>
+    </ItemGroup>
+</Project>
