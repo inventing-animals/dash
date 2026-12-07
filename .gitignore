@@ -1,6 +1,30 @@
-**/bin/
-**/obj/
+# Build output
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+artifacts/
+
+# IDEs
 .vs/
 .idea/
+.vscode/
 *.user
 *.suo
+
+# Tests and coverage
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+
+# Local databases (SQLite persistence)
+*.db
+*.db-shm
+*.db-wal
+
+# Local tool settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
